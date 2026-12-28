@@ -20,7 +20,7 @@ public class ReservaServicio {
                 SELECT COUNT(*)
                 FROM socios s CROSS JOIN clases c
                 WHERE s.id_socio = ? AND c.id_clase = ?
-                  AND c.fecha < s.vence_membresia""", idSocio, idClase);
+                  AND c.fecha <= s.vence_membresia""", idSocio, idClase);
         if (vigente == 0) {
             throw new IllegalStateException("La membresía no está vigente");
         }
