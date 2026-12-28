@@ -43,7 +43,7 @@ public class ReservaServicio {
         return (int) consultar("""
                 SELECT COUNT(*)
                 FROM reservas
-                WHERE id_clase = ?""", idClase);
+                WHERE id_clase = ? AND estado <> 'CANCELADA'""", idClase);
     }
 
     /** Porcentaje de inscritos que asistió a la clase. */
