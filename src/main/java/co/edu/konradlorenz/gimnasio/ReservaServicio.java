@@ -49,7 +49,7 @@ public class ReservaServicio {
     /** Porcentaje de inscritos que asistió a la clase. */
     public double porcentajeAsistencia(int idClase) throws SQLException {
         return consultar("""
-                SELECT COUNT(CASE WHEN estado = 'ASISTIO' THEN 1 END) / COUNT(*) * 100
+                SELECT 100.0 * COUNT(CASE WHEN estado = 'ASISTIO' THEN 1 END) / COUNT(*)
                 FROM reservas
                 WHERE id_clase = ? AND estado <> 'CANCELADA'""", idClase);
     }
